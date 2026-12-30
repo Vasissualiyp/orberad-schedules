@@ -25,4 +25,4 @@ files = []
 programs = ["your assistant, through the command-bridge plugin"]
 
 [entry]
-python = "actl_schedules:contributor"
+python = "orberad_schedules:contributor"

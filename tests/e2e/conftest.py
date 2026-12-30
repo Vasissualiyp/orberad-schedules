@@ -9,9 +9,9 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 
-from actl_schedules.testing.standin import AREAS_ENV, STATE_ENV
+from orberad_schedules.testing.standin import AREAS_ENV, STATE_ENV
 
 pytest.importorskip("playwright.sync_api")
 
@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent))  # for `ui`
 import ui
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTRIB = "actl_schedules.testing.standin:STANDIN,actl_schedules.testing.tagged:TAGGED"
+CONTRIB = "orberad_schedules.testing.standin:STANDIN,orberad_schedules.testing.tagged:TAGGED"
 
 
 def pytest_collection_modifyitems(items):
@@ -59,17 +59,17 @@ class Server:
 @pytest.fixture
 def server(request, tmp_path, monkeypatch):
     """`@pytest.mark.parametrize("server", ["schedules"], indirect=True)` serves those areas."""
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "server"))
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "server"))
     home = plugins.home_with(ROOT, tmp_path / "server")
     state = tmp_path / "standin"
     state.mkdir()
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": CONTRIB,
-        "ACTL_HOST_NAME": "box1",
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": CONTRIB,
+        "ORBERAD_HOST_NAME": "box1",
         "PYTHONPATH": str(ROOT / "src"),
         STATE_ENV: str(state),
-        "ACTL_SCHEDULES_FAKE_NOW": "real",
+        "ORBERAD_SCHEDULES_FAKE_NOW": "real",
         AREAS_ENV: getattr(request, "param", "schedules,switch"),
     }
     with web.ServerProcess("--fixture", "--seed", "0", env=env) as running:

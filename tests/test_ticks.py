@@ -5,8 +5,8 @@ from __future__ import annotations
 import logging
 from datetime import UTC, datetime
 
-from actl_schedules import ticks
-from actl_schedules.model import Schedule
+from orberad_schedules import ticks
+from orberad_schedules.model import Schedule
 
 
 def ts(text: str) -> float:
@@ -84,7 +84,7 @@ def test_interval_ticks_anchor_on_next_never_before_now_and_are_capped():
 def test_an_unknown_zone_uses_the_setting_and_logs_the_id_only(caplog):
     ticks._UNKNOWN_ZONES.clear()
     lost = Schedule("lost", "Secret name", expr="0 3 * * *", tz="Mars/Olympus")
-    with caplog.at_level(logging.WARNING, logger="actl.schedules"):
+    with caplog.at_level(logging.WARNING, logger="orberad.schedules"):
         for _ in range(2):
             got = run(
                 lost,

@@ -1,4 +1,4 @@
-"""The command `actl schedules`. Core refuses all of it inside an agent."""
+"""The command `orberad schedules`. Core refuses all of it inside an agent."""
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ class Command:
             if getattr(args, "json", False):
                 print(json.dumps({"error": error.message, "code": error.kind}), file=sys.stderr)
             else:
-                print(f"actl schedules: {error.message}", file=sys.stderr)
+                print(f"orberad schedules: {error.message}", file=sys.stderr)
             return EXIT.get(error.kind, 1)
         json_wanted = getattr(args, "json", False)
         print(json.dumps(answer, ensure_ascii=False) if json_wanted else text, file=out)

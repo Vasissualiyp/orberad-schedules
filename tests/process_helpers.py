@@ -9,11 +9,11 @@ import time
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core.testing import web
+from orberad.testing import web
 
 
-def actl(env: Mapping[str, str], *args: str) -> subprocess.CompletedProcess:
-    """`actl ...` as the person runs it, also when the tests themselves run inside an agent."""
+def orberad(env: Mapping[str, str], *args: str) -> subprocess.CompletedProcess:
+    """`orberad ...` as the person runs it, also when the tests themselves run inside an agent."""
     return subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, *args],
         env={**os.environ, **env},

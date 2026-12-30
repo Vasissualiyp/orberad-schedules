@@ -8,7 +8,7 @@ from collections.abc import Callable, Mapping
 from .board import Boards
 from .model import epoch
 
-log = logging.getLogger("actl.schedules")
+log = logging.getLogger("orberad.schedules")
 
 FEED_WINDOW_S = 86400
 

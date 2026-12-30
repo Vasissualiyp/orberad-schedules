@@ -6,7 +6,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from pathlib import Path
 
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import Page, expect
 
 DESKTOP = {"viewport": {"width": 1440, "height": 900}}

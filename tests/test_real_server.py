@@ -6,10 +6,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.testing import plugins, web
+from orberad.agents import records
+from orberad.testing import plugins, web
 
-from process_helpers import actl, wait_for
+from process_helpers import orberad, wait_for
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,12 +19,12 @@ BASE = "/api/x/schedules/"
 @pytest.fixture
 def server(bridge_tree, real_tmux_bin, request, tmp_path, monkeypatch):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
-    fake.area("schedules", "actl_schedules.testing.fake_schedules")
-    fake.area("switch", "actl_schedules.testing.fake_switch")
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-server")
+    fake.area("schedules", "orberad_schedules.testing.fake_schedules")
+    fake.area("switch", "orberad_schedules.testing.fake_switch")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-server")
     fake.write_config(home)
-    env = {"ACTL_HOME": str(home)}
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    env = {"ORBERAD_HOME": str(home)}
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     with web.ServerProcess(env=env) as running:
         running.http = web.pair(running.url, running.pair_link)
         running.env, running.home, running.fake = env, home, fake
@@ -62,7 +62,7 @@ def test_schedules_on_a_real_server(server, tmp_path):
     work: Path = tmp_path / "work"
     work.mkdir()
     before = _refs(server)
-    done = actl(
+    done = orberad(
         server.env,
         "new",
         "-k",
@@ -92,10 +92,10 @@ def test_schedules_on_a_real_server(server, tmp_path):
     assert [c["request"]["params"]["id"] for c in sets] == ["backup-logs", "deploy-staging"]
 
     # the command line in another process: the server's cache notices the write
-    done = actl(server.env, "schedules", "on", "backup-logs", "--yes")
+    done = orberad(server.env, "schedules", "on", "backup-logs", "--yes")
     assert done.returncode == 0, done.stderr
     assert on("backup-logs") is True
-    inside = actl({**server.env, "ACTL_AGENT": ref.split("/")[1]}, "schedules", "ls")
+    inside = orberad({**server.env, "ORBERAD_AGENT": ref.split("/")[1]}, "schedules", "ls")
     assert inside.returncode == 3 and "backup-logs" not in inside.stdout
 
     # the change reaches the journal with a switch name and a boolean, no summary

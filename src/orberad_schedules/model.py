@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-log = logging.getLogger("actl.schedules")
+log = logging.getLogger("orberad.schedules")
 
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$")  # switch and schedule ids
 STATUSES = ("ok", "error", "running", "skipped", "off")

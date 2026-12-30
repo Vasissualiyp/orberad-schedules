@@ -1,4 +1,4 @@
-"""The Schedules plugin of agentctl-core."""
+"""The Schedules plugin of orberad."""
 
 from __future__ import annotations
 
@@ -28,14 +28,14 @@ class _Contributor:
 
 
 def _cli(api: Any) -> None:
-    from agentctl_core.kernel.contrib import CliCommand
+    from orberad.kernel.contrib import CliCommand
 
     api.points.contribute(
         "core.cli",
         CliCommand(
             name="schedules",
             help="your assistant's scheduled jobs and their switches",
-            target="actl_schedules.cli:COMMAND",
+            target="orberad_schedules.cli:COMMAND",
             # a switch is changed by a person only, and agents see nothing of the schedules
             inside_agent="refuse",
         ),
@@ -43,7 +43,7 @@ def _cli(api: Any) -> None:
 
 
 def _web(api: Any, rt: Any) -> None:
-    from agentctl_core.kernel.contrib import AssetBundle, Policy, RateCategory, Route, SseEvent
+    from orberad.kernel.contrib import AssetBundle, Policy, RateCategory, Route, SseEvent
 
     from .routes import Handlers
     from .settings import contribution

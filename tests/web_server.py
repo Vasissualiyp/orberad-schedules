@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from agentctl_core.testing.web import InProcessServer
-from agentctl_core.web.fixture import FixtureBackend
+from orberad.testing.web import InProcessServer
+from orberad.web.fixture import FixtureBackend
 
-from actl_schedules import contributor
-from actl_schedules.testing.standin import StandinBridge
+from orberad_schedules import contributor
+from orberad_schedules.testing.standin import StandinBridge
 
 BASE = "/api/x/schedules/"
 

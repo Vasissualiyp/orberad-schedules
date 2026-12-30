@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import logging
 
-from actl_schedules import model
-from actl_schedules.testing import data
+from orberad_schedules import model
+from orberad_schedules.testing import data
 
 
 def test_plain():
@@ -17,7 +17,7 @@ def test_plain():
 
 def test_rows_without_a_usable_id_are_dropped_and_counted(caplog):
     answer = [{"id": "ok"}, {"id": "no spaces"}, {"name": "x"}, {"id": 7}, "text"]
-    with caplog.at_level(logging.WARNING, logger="actl.schedules"):
+    with caplog.at_level(logging.WARNING, logger="orberad.schedules"):
         found = model.rows_from(answer, model.switch_from, "switch")
     assert [s.id for s in found] == ["ok"]
     assert "dropped 4" in caplog.text

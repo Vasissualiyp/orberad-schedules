@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .model import Schedule, epoch, iso
 
-log = logging.getLogger("actl.schedules")
+log = logging.getLogger("orberad.schedules")
 
 TICKS_MAX = 200  # future ticks per range
 DAYS_MAX = 1500  # how far a cron expression is walked

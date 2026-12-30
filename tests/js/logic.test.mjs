@@ -1,7 +1,7 @@
 // The Schedules page rules: grouping, the toggle guards, the texts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as L from '../../src/actl_schedules/static/logic.js';
+import * as L from '../../src/orberad_schedules/static/logic.js';
 
 process.env.TZ = 'UTC';
 const NOW = Date.parse('2030-06-01T14:02:00Z') / 1000;

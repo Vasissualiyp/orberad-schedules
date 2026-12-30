@@ -26,7 +26,7 @@ def handle(verb: str, request: dict, upload: bytes | None = None, *, state=None)
 def _fail(kind: str, message: str) -> Exception:
     """The error of whichever fake runs this module."""
     try:
-        from actl_command_bridge.testing import FakeError
+        from orberad_command_bridge.testing import FakeError
     except ImportError:
         from .standin import FakeError
     return FakeError(kind, message)

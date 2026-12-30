@@ -87,7 +87,7 @@ checked the typed name. A call for a switch that is already in that state must s
 So that a run shows the agents it started, start them with the command line and a ref:
 
 ```
-actl new -k <kind> -C <dir> --origin my-assistant \
+orberad new -k <kind> -C <dir> --origin my-assistant \
     --ref 'schedules=<schedule id>:<run id>' "the first message"
 ```
 

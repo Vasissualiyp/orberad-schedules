@@ -1,11 +1,11 @@
 """For browser tests and screenshots on the fixture server only: two made-up agents that a run
-started. ACTL_CONTRIB entry: `actl_schedules.testing.tagged:TAGGED`."""
+started. ORBERAD_CONTRIB entry: `orberad_schedules.testing.tagged:TAGGED`."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.model.types import Actor, StartSpec
+from orberad.model.types import Actor, StartSpec
 
 AGENTS = (("pr-review:pr-17", "yesterday-review"), ("price-watch:pw-9", "price-watch"))
 

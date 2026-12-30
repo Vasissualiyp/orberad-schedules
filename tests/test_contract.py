@@ -6,13 +6,13 @@ import re
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
-from actl_schedules.settings import SCHEMA, values
+from orberad_schedules.settings import SCHEMA, values
 
 ROOT = Path(__file__).resolve().parents[1]
 
-STANDIN = "actl_schedules.testing.standin:STANDIN"
+STANDIN = "orberad_schedules.testing.standin:STANDIN"
 
 
 def test_the_manifest_and_the_tree():
@@ -24,7 +24,7 @@ def boot(tmp_path, monkeypatch, *, trees=(ROOT,), standin=True, config=""):
     if config:
         (home / "config" / "config.toml").write_text(config)
     if standin:
-        monkeypatch.setenv("ACTL_CONTRIB", STANDIN)
+        monkeypatch.setenv("ORBERAD_CONTRIB", STANDIN)
     return plugins.boot_with(list(trees), home=home)
 
 
@@ -85,8 +85,8 @@ def test_the_feed_in_the_real_assistant_chat(tmp_path, monkeypatch, chat_tree):
 
 def test_with_the_real_bridge(tmp_path, monkeypatch, bridge_tree, request):
     fake = request.getfixturevalue("fake_bridge")
-    fake.area("schedules", "actl_schedules.testing.fake_schedules")
-    fake.area("switch", "actl_schedules.testing.fake_switch")
+    fake.area("schedules", "orberad_schedules.testing.fake_schedules")
+    fake.area("switch", "orberad_schedules.testing.fake_switch")
     booted = boot(
         tmp_path, monkeypatch, trees=(ROOT, bridge_tree), standin=False, config=fake.config_toml()
     )
@@ -115,7 +115,7 @@ def test_the_settings_are_web_settings_that_count_from_the_next_start():
 @pytest.mark.parametrize("args", [("--fixture",), ()], ids=["fixture", "real"])
 def test_the_web_may_save_both_settings_and_nothing_else(tmp_path, args):
     home = plugins.home_with(ROOT, tmp_path / "settings")
-    env = {"ACTL_HOME": str(home), "ACTL_CONTRIB": STANDIN}
+    env = {"ORBERAD_HOME": str(home), "ORBERAD_CONTRIB": STANDIN}
     with web.ServerProcess(*args, env=env) as server:
         http = web.pair(server.url, server.pair_link)
 

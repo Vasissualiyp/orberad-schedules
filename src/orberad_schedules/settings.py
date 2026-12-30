@@ -8,9 +8,9 @@ from collections.abc import Mapping
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from agentctl_core.kernel.contrib import SettingsSchema
+from orberad.kernel.contrib import SettingsSchema
 
-log = logging.getLogger("actl.schedules")
+log = logging.getLogger("orberad.schedules")
 
 SCHEMA: dict[str, Any] = {
     "type": "object",

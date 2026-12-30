@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_schedules.testing import data, fake_command_env, fake_schedules, fake_switch
-from actl_schedules.testing.standin import FakeError
+from orberad_schedules.testing import data, fake_command_env, fake_schedules, fake_switch
+from orberad_schedules.testing.standin import FakeError
 
 
 def test_state_progression(tmp_path):
@@ -40,8 +40,8 @@ def test_the_data_can_stand_around_the_present():
 
 def test_the_environment_of_the_fake_program(tmp_path):
     env = fake_command_env(tmp_path)
-    assert "schedules=actl_schedules.testing.fake_schedules" in env["ACTL_FAKE_BRIDGE_AREAS"]
-    assert "switch=actl_schedules.testing.fake_switch" in env["ACTL_FAKE_BRIDGE_AREAS"]
+    assert "schedules=orberad_schedules.testing.fake_schedules" in env["ORBERAD_FAKE_BRIDGE_AREAS"]
+    assert "switch=orberad_schedules.testing.fake_switch" in env["ORBERAD_FAKE_BRIDGE_AREAS"]
 
 
 def test_the_standin_gives_its_kept_answers_like_the_client(standin):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.web.http import HttpError
+from orberad.web.http import HttpError
 
 from .board import Boards, window_from
 from .model import NAME_RE, SchedError

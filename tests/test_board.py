@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from actl_schedules.board import agents_by_schedule, window_from
-from actl_schedules.model import SchedError
-from actl_schedules.testing import data
+from orberad_schedules.board import agents_by_schedule, window_from
+from orberad_schedules.model import SchedError
+from orberad_schedules.testing import data
 
 
 def test_agents_join_by_prefix_the_longest_id_first_and_by_exact_run(world):

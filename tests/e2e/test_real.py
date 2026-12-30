@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 import ui
-from agentctl_core.agents import records
-from agentctl_core.testing import plugins, web
+from orberad.agents import records
+from orberad.testing import plugins, web
 from playwright.sync_api import expect
 
-from process_helpers import actl
+from process_helpers import orberad
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -21,14 +21,14 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.fixture
 def real(bridge_tree, real_tmux_bin, request, tmp_path, monkeypatch):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
-    fake.area("schedules", "actl_schedules.testing.fake_schedules")
-    fake.area("switch", "actl_schedules.testing.fake_switch")
-    monkeypatch.setenv("ACTL_SCHEDULES_FAKE_NOW", "real")
-    fake.env["ACTL_SCHEDULES_FAKE_NOW"] = "real"
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-real")
+    fake.area("schedules", "orberad_schedules.testing.fake_schedules")
+    fake.area("switch", "orberad_schedules.testing.fake_switch")
+    monkeypatch.setenv("ORBERAD_SCHEDULES_FAKE_NOW", "real")
+    fake.env["ORBERAD_SCHEDULES_FAKE_NOW"] = "real"
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-real")
     fake.write_config(home)
-    env = {"ACTL_HOME": str(home)}
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    env = {"ORBERAD_HOME": str(home)}
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     with web.ServerProcess(env=env) as running:
         try:
             running.http = web.pair(running.url, running.pair_link)
@@ -52,7 +52,7 @@ def test_switching_two_devices_and_the_agents_of_a_run(real, tmp_path):
         expect(page.get_by_test_id("sc-agent")).to_have_count(0)
 
         # an agent that a run started appears on its row without a reload
-        done = actl(
+        done = orberad(
             real.env,
             "new",
             "-k",
@@ -81,7 +81,7 @@ def test_switching_two_devices_and_the_agents_of_a_run(real, tmp_path):
         expect(ui.row(phone, "deploy-staging")).to_have_attribute("data-on", "true")
 
         # the command line reaches open pages too
-        done = actl(real.env, "schedules", "on", "backup-logs", "--yes")
+        done = orberad(real.env, "schedules", "on", "backup-logs", "--yes")
         assert done.returncode == 0, done.stderr
         expect(ui.row(page, "backup-logs")).to_have_attribute("data-on", "true", timeout=20_000)
 

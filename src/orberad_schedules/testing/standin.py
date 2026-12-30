@@ -2,7 +2,7 @@
 
 For tests and screenshots without the bridge plugin. Freshness is not emulated: every call reaches
 the fake, and a failed call with a `ttl` serves the last good answer as stale.
-ACTL_CONTRIB entry: `actl_schedules.testing.standin:STANDIN`. In its state directory it writes
+ORBERAD_CONTRIB entry: `orberad_schedules.testing.standin:STANDIN`. In its state directory it writes
 `calls.jsonl` and reads `modes.json` ({verb or "*": "ok" | "fail:<kind>" | "slow:<seconds>"}).
 """
 
@@ -17,8 +17,8 @@ from typing import Any
 
 from . import fake_schedules, fake_switch
 
-STATE_ENV = "ACTL_SCHEDULES_STANDIN_STATE"
-AREAS_ENV = "ACTL_SCHEDULES_STANDIN_AREAS"  # default "schedules,switch"
+STATE_ENV = "ORBERAD_SCHEDULES_STANDIN_STATE"
+AREAS_ENV = "ORBERAD_SCHEDULES_STANDIN_AREAS"  # default "schedules,switch"
 AREAS = {"schedules": fake_schedules, "switch": fake_switch}
 _NO_STALE = ("forbidden", "not_found", "usage", "unsupported")
 

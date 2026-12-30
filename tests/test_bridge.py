@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from actl_schedules.bridge import Bridge, map_error
-from actl_schedules.model import SchedError
-from actl_schedules.testing.standin import Error
+from orberad_schedules.bridge import Bridge, map_error
+from orberad_schedules.model import SchedError
+from orberad_schedules.testing.standin import Error
 
 
 def test_each_verb(standin):
