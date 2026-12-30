@@ -1,5 +1,7 @@
 # orberad-schedules
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): see your assistant's scheduled jobs, when each
 runs next, how its recent runs went and which agents a run started, and turn a switch on or off.
 
