@@ -1,0 +1,28 @@
+manifest = 1
+id = "schedules"
+name = "Schedules"
+version = "0.1.0"
+description = "See your assistant's scheduled jobs, their runs and switches, and turn switches on or off."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+command-bridge = ">=0.1,<1"
+assistant-chat = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [{name = "an assistant that reports schedules", reason = "the jobs, runs and switches come from it, through the command-bridge plugin", optional = false}]
+
+[uses]
+network = []
+files = []
+programs = ["your assistant, through the command-bridge plugin"]
+
+[entry]
+python = "actl_schedules:contributor"
